@@ -39,6 +39,10 @@ public:
         salary = sal;
     }
 
+    // Function Overloading
+    void setSalary(double sal) { salary = sal; }
+    void setSalary(double sal, double bonus) { salary = sal + bonus; }
+
     // Overriding showProfile() for Polymorphism to display doctor details
     void showProfile() override {
         cout << "[Doctor Profile]" << endl;
@@ -71,8 +75,12 @@ public:
 int main() {
     cout << "=== Smart Hospital Management System ===" << endl << endl;
 
+    Doctor* d = new Doctor("Dr. Ahmed", 38, 101, "Cardiologist", 4000.0);
+    d->setSalary(4500.0);         // one value
+    d->setSalary(4500.0, 500.0);  // salary + bonus
+
     // Using base class pointers to apply Polymorphism
-    Person* p1 = new Doctor("Dr. Ahmed", 38, 101, "Cardiologist", 5000.0);
+    Person* p1 = d;
     Person* p2 = new Patient("Ali Ibrahim", 24, 202, "General Checkup", 304);
 
     // Calling the display function
